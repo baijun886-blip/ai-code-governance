@@ -1,0 +1,57 @@
+# AI Code Governance System - Default Configuration
+
+llm:
+  provider: openai          # openai | claude | local
+  model: gpt-4o
+  api_key: ${LLM_API_KEY}
+  max_tokens: 4096
+  temperature: 0.2
+
+analysis:
+  max_commits: 100          # 分析最近 N 次提交
+  risk_threshold: 0.6       # 风险阈值 (0-1)
+  file_patterns:            # 要分析的文件模式
+    - "*.py"
+    - "*.js"
+    - "*.ts"
+    - "*.java"
+    - "*.go"
+  ignore_patterns:          # 忽略的文件
+    - "*/tests/*"
+    - "*/vendor/*"
+    - "*/node_modules/*"
+    - "*.min.js"
+
+agents:
+  scheduler:
+    max_concurrent_tasks: 5
+    task_timeout: 300       # 秒
+  analyzer:
+    enable_static_scan: true
+    enable_semantic: true
+    enable_dependency: true
+  refactorer:
+    auto_apply: false       # 是否自动应用重构
+    max_file_size: 5000     # 行数限制
+  tester:
+    auto_generate_tests: true
+    test_framework: pytest   # pytest | jest | junit
+    coverage_threshold: 80
+  evaluator:
+    risk_weights:
+      complexity: 0.3
+      bug_history: 0.3
+      dependency: 0.2
+      change_frequency: 0.2
+
+memory:
+  enabled: true
+  storage_path: .governance/memory
+  learning_rate: 0.1
+  style_samples: 50         # 学习风格的样本数量
+
+ci:
+  enabled: false
+  fail_on_high_risk: true
+  comment_on_pr: true
+  gate_threshold: 0.8       # 高于此分数阻断合并
